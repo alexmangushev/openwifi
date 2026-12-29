@@ -78,25 +78,25 @@ sed 's|@BITFILE@|system_top.bit|' "${EXTERNAL_DIR}/board/common/system_top.bif.i
 		-process_bitstream bin -w on
 )
 
-if [ "${BOARD}" = plutosky_r2 ]; then
-	ZIMAGE=$(find "${COMMON_OUTPUT}/build" -type f -path '*/arch/arm/boot/zImage' -print -quit)
-	[ -n "${ZIMAGE}" ] && [ -s "${ZIMAGE}" ] || {
-		echo "Missing raw zImage for Pluto R2 Sky QSPI firmware" >&2
-		exit 1
-	}
-	[ -s "${COMMON_IMAGES}/rootfs.cpio.gz" ] || {
-		echo "Missing rootfs.cpio.gz for Pluto R2 Sky QSPI firmware" >&2
-		exit 1
-	}
-	cp -Lf "${ZIMAGE}" "${BINARIES_DIR}/zImage"
-	cp -Lf "${COMMON_IMAGES}/rootfs.cpio.gz" "${BINARIES_DIR}/rootfs.cpio.gz"
-	MKIMAGE="${HOST_DIR}/bin/mkimage" \
-	MKIMAGE_DTC_COMMAND="${HOST_DIR}/bin/dtc" \
-		"${EXTERNAL_DIR}/support/mk-plutosky-r2-qspi-firmware.sh" \
-		"${BINARIES_DIR}" "${BINARIES_DIR}/openwifi-${BOARD}-qspi.dfu"
-	echo "OpenWiFi ${BOARD} QSPI firmware: ${BINARIES_DIR}/openwifi-${BOARD}-qspi.dfu"
-	exit 0
-fi
+# if [ "${BOARD}" = plutosky_r2 ]; then
+# 	ZIMAGE=$(find "${COMMON_OUTPUT}/build" -type f -path '*/arch/arm/boot/zImage' -print -quit)
+# 	[ -n "${ZIMAGE}" ] && [ -s "${ZIMAGE}" ] || {
+# 		echo "Missing raw zImage for Pluto R2 Sky QSPI firmware" >&2
+# 		exit 1
+# 	}
+# 	[ -s "${COMMON_IMAGES}/rootfs.cpio.gz" ] || {
+# 		echo "Missing rootfs.cpio.gz for Pluto R2 Sky QSPI firmware" >&2
+# 		exit 1
+# 	}
+# 	cp -Lf "${ZIMAGE}" "${BINARIES_DIR}/zImage"
+# 	cp -Lf "${COMMON_IMAGES}/rootfs.cpio.gz" "${BINARIES_DIR}/rootfs.cpio.gz"
+# 	MKIMAGE="${HOST_DIR}/bin/mkimage" \
+# 	MKIMAGE_DTC_COMMAND="${HOST_DIR}/bin/dtc" \
+# 		"${EXTERNAL_DIR}/support/mk-plutosky-r2-qspi-firmware.sh" \
+# 		"${BINARIES_DIR}" "${BINARIES_DIR}/openwifi-${BOARD}-qspi.dfu"
+# 	echo "OpenWiFi ${BOARD} QSPI firmware: ${BINARIES_DIR}/openwifi-${BOARD}-qspi.dfu"
+# 	exit 0
+# fi
 
 export BUILD_DIR HOST_DIR BINARIES_DIR
 export TARGET_DIR="${COMMON_OUTPUT}/target"
@@ -120,11 +120,9 @@ ln -snf sdcard.img "${BINARIES_DIR}/openwifi-${BOARD}-sdcard.img"
 # The SD-system package is applied on the board by openwifi-fw-update, which
 # needs /boot and /dev/mmcblk0p2. PlutoSky R2 boots from QSPI and has neither,
 # so its release artefact is openwifi-plutosky_r2-qspi.dfu instead.
-if [ "${BOARD}" != plutosky_r2 ]; then
-	VERSION=$(git -C "${REPO_DIR}" describe --always --dirty 2>/dev/null || echo unknown)
-	"${EXTERNAL_DIR}/support/mk-firmware-package.sh" \
-		"${BOARD}" "${BOOT_FILES_DIR}" \
-		"${BINARIES_DIR}/openwifi-${BOARD}-system.frm" "${VERSION}"
-fi
+VERSION=$(git -C "${REPO_DIR}" describe --always --dirty 2>/dev/null || echo unknown)
+"${EXTERNAL_DIR}/support/mk-firmware-package.sh" \
+	"${BOARD}" "${BOOT_FILES_DIR}" \
+	"${BINARIES_DIR}/openwifi-${BOARD}-system.frm" "${VERSION}"
 
 echo "OpenWiFi ${BOARD} SD image: ${BINARIES_DIR}/openwifi-${BOARD}-sdcard.img"
