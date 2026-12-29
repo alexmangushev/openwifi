@@ -18,7 +18,7 @@
 			clocks = <0x02 0x03>;
 			clock-latency = <0x3e8>;
 			cpu0-supply = <0x03>;
-			operating-points = <0xa2c2b 0xf4240 0x51616 0xf4240>;
+			operating-points = <0x186A0 0xf4240 0xC350 0xf4240>;
 			phandle = <0x12>;
 		};
 
@@ -359,18 +359,18 @@
 			};
 		};
 
-		spi@e0007000 {
-			compatible = "xlnx,zynq-spi-r1p6";
-			reg = <0xe0007000 0x1000>;
-			status = "disabled";
-			interrupt-parent = <0x01>;
-			interrupts = <0x00 0x31 0x04>;
-			clocks = <0x02 0x1a 0x02 0x23>;
-			clock-names = "ref_clk\0pclk";
-			#address-cells = <0x01>;
-			#size-cells = <0x00>;
-			phandle = <0x26>;
-		};
+		// spi@e0007000 {
+		// 	compatible = "xlnx,zynq-spi-r1p6";
+		// 	reg = <0xe0007000 0x1000>;
+		// 	status = "disabled";
+		// 	interrupt-parent = <0x01>;
+		// 	interrupts = <0x00 0x31 0x04>;
+		// 	clocks = <0x02 0x1a 0x02 0x23>;
+		// 	clock-names = "ref_clk\0pclk";
+		// 	#address-cells = <0x01>;
+		// 	#size-cells = <0x00>;
+		// 	phandle = <0x26>;
+		// };
 
 		spi@e000d000 {
 			clock-names = "ref_clk\0pclk";
@@ -815,31 +815,31 @@
 		ranges;
 		phandle = <0x3d>;
 
-		i2c@41600000 {
-			compatible = "xlnx,axi-iic-1.02.a\0xlnx,xps-iic-2.00.a";
-			reg = <0x41600000 0x10000>;
-			interrupt-parent = <0x01>;
-			interrupts = <0x00 0x3a 0x04>;
-			clocks = <0x02 0x0f>;
-			clock-names = "pclk";
-			#address-cells = <0x01>;
-			#size-cells = <0x00>;
+		// i2c@41600000 {
+		// 	compatible = "xlnx,axi-iic-1.02.a\0xlnx,xps-iic-2.00.a";
+		// 	reg = <0x41600000 0x10000>;
+		// 	interrupt-parent = <0x01>;
+		// 	interrupts = <0x00 0x3a 0x04>;
+		// 	clocks = <0x02 0x0f>;
+		// 	clock-names = "pclk";
+		// 	#address-cells = <0x01>;
+		// 	#size-cells = <0x00>;
 
-			adm1166@68 {
-				compatible = "adi,adm1166";
-				reg = <0x68>;
-			};
+		// 	adm1166@68 {
+		// 		compatible = "adi,adm1166";
+		// 		reg = <0x68>;
+		// 	};
 
-			ad7291-bob@2f {
-				compatible = "adi,ad7291";
-				reg = <0x2f>;
-			};
+		// 	ad7291-bob@2f {
+		// 		compatible = "adi,ad7291";
+		// 		reg = <0x2f>;
+		// 	};
 
-			eeprom@50 {
-				compatible = "at24,24c32";
-				reg = <0x50>;
-			};
-		};
+		// 	eeprom@50 {
+		// 		compatible = "at24,24c32";
+		// 		reg = <0x50>;
+		// 	};
+		// };
 
 		sdr {
 			compatible = "sdr,sdr";
@@ -1074,7 +1074,7 @@
 		aliases = "/aliases";
 		ad9364_clkin = "/clocks/clock@0";
 		fpga_axi = "/fpga-axi@0";
-		axi_i2c0 = "/fpga-axi@0/i2c@41600000";
+		// axi_i2c0 = "/fpga-axi@0/i2c@41600000";
 		rx_dma = "/fpga-axi@0/dma@7c400000";
 		tx_dma = "/fpga-axi@0/dma@7c420000";
 		cf_ad9364_adc_core_0 = "/fpga-axi@0/cf-ad9361-lpc@79020000";
