@@ -163,29 +163,29 @@
 			phandle = <0x09>;
 		};
 
-		i2c@e0004000 {
-			compatible = "cdns,i2c-r1p10";
-			status = "disabled";
-			clocks = <0x02 0x26>;
-			interrupt-parent = <0x01>;
-			interrupts = <0x00 0x19 0x04>;
-			reg = <0xe0004000 0x1000>;
-			#address-cells = <0x01>;
-			#size-cells = <0x00>;
-			phandle = <0x1e>;
-		};
+		// i2c@e0004000 {
+		// 	compatible = "cdns,i2c-r1p10";
+		// 	status = "disabled";
+		// 	clocks = <0x02 0x26>;
+		// 	interrupt-parent = <0x01>;
+		// 	interrupts = <0x00 0x19 0x04>;
+		// 	reg = <0xe0004000 0x1000>;
+		// 	#address-cells = <0x01>;
+		// 	#size-cells = <0x00>;
+		// 	phandle = <0x1e>;
+		// };
 
-		i2c@e0005000 {
-			compatible = "cdns,i2c-r1p10";
-			status = "disabled";
-			clocks = <0x02 0x27>;
-			interrupt-parent = <0x01>;
-			interrupts = <0x00 0x30 0x04>;
-			reg = <0xe0005000 0x1000>;
-			#address-cells = <0x01>;
-			#size-cells = <0x00>;
-			phandle = <0x1f>;
-		};
+		// i2c@e0005000 {
+		// 	compatible = "cdns,i2c-r1p10";
+		// 	status = "disabled";
+		// 	clocks = <0x02 0x27>;
+		// 	interrupt-parent = <0x01>;
+		// 	interrupts = <0x00 0x30 0x04>;
+		// 	reg = <0xe0005000 0x1000>;
+		// 	#address-cells = <0x01>;
+		// 	#size-cells = <0x00>;
+		// 	phandle = <0x1f>;
+		// };
 
 		interrupt-controller@f8f01000 {
 			compatible = "arm,cortex-a9-gic";
@@ -621,29 +621,29 @@
 			phandle = <0x37>;
 		};
 
-		usb@e0002000 {
-			compatible = "xlnx,zynq-usb-2.20a\0chipidea,usb2";
-			status = "okay";
-			clocks = <0x02 0x1c>;
-			interrupt-parent = <0x01>;
-			interrupts = <0x00 0x15 0x04>;
-			reg = <0xe0002000 0x1000>;
-			phy_type = "ulpi";
-			dr_mode = "peripheral";
-			xlnx,phy-reset-gpio = <0x09 0x2e 0x00>;
-			phandle = <0x38>;
-		};
+		// usb@e0002000 {
+		// 	compatible = "xlnx,zynq-usb-2.20a\0chipidea,usb2";
+		// 	status = "okay";
+		// 	clocks = <0x02 0x1c>;
+		// 	interrupt-parent = <0x01>;
+		// 	interrupts = <0x00 0x15 0x04>;
+		// 	reg = <0xe0002000 0x1000>;
+		// 	phy_type = "ulpi";
+		// 	dr_mode = "peripheral";
+		// 	xlnx,phy-reset-gpio = <0x09 0x2e 0x00>;
+		// 	phandle = <0x38>;
+		// };
 
-		usb@e0003000 {
-			compatible = "xlnx,zynq-usb-2.20a\0chipidea,usb2";
-			status = "disabled";
-			clocks = <0x02 0x1d>;
-			interrupt-parent = <0x01>;
-			interrupts = <0x00 0x2c 0x04>;
-			reg = <0xe0003000 0x1000>;
-			phy_type = "ulpi";
-			phandle = <0x39>;
-		};
+		// usb@e0003000 {
+		// 	compatible = "xlnx,zynq-usb-2.20a\0chipidea,usb2";
+		// 	status = "disabled";
+		// 	clocks = <0x02 0x1d>;
+		// 	interrupt-parent = <0x01>;
+		// 	interrupts = <0x00 0x2c 0x04>;
+		// 	reg = <0xe0003000 0x1000>;
+		// 	phy_type = "ulpi";
+		// 	phandle = <0x39>;
+		// };
 
 		watchdog@f8005000 {
 			clocks = <0x02 0x2d>;
@@ -936,7 +936,10 @@
 				adi,aux-dac2-rx-delay-us = <0x00>;
 				adi,aux-dac2-tx-delay-us = <0x00>;
 				en_agc-gpios = <0x09 0x62 0x00>;
+				sync-gpios = <0x09 0x63 0x00>;
 				reset-gpios = <0x09 0x64 0x00>;
+				enable-gpios = <0x09 0x65 0x00>;
+				txnrx-gpios = <0x09 0x66 0x00>;
 				adi,2rx-2tx-mode-enable;
 				phandle = <0x17>;
 			};
@@ -1118,28 +1121,28 @@
 		};
 	};
 
-	leds {
-		compatible = "gpio-leds";
+	// leds {
+	// 	compatible = "gpio-leds";
 
-		led0 {
-			label = "led0:yellow";
-			gpios = <0x09 0x07 0x00>;
-			linux,default-trigger = "heartbeat";
-		};
-	};
+	// 	led0 {
+	// 		label = "led0:yellow";
+	// 		gpios = <0x09 0x07 0x00>;
+	// 		linux,default-trigger = "heartbeat";
+	// 	};
+	// };
 
-	gpio_keys {
-		compatible = "gpio-keys";
-		#address-cells = <0x01>;
-		#size-cells = <0x00>;
+	// gpio_keys {
+	// 	compatible = "gpio-keys";
+	// 	#address-cells = <0x01>;
+	// 	#size-cells = <0x00>;
 
-		button {
-			interrupt-parent = <0x09>;
-			interrupts = <0x0a 0x02>;
-			label = "Button";
-			linux,code = <0x100>;
-		};
-	};
+	// 	button {
+	// 		interrupt-parent = <0x09>;
+	// 		interrupts = <0x0a 0x02>;
+	// 		label = "Button";
+	// 		linux,code = <0x100>;
+	// 	};
+	// };
 
 	__symbols__ {
 		cpu0 = "/cpus/cpu@0";
@@ -1153,7 +1156,7 @@
 		adc = "/axi/adc@f8007100";
 		// can0 = "/axi/can@e0008000";
 		// can1 = "/axi/can@e0009000";
-		gpio0 = "/axi/gpio@e000a000";
+		// gpio0 = "/axi/gpio@e000a000";
 		i2c0 = "/axi/i2c@e0004000";
 		i2c1 = "/axi/i2c@e0005000";
 		intc = "/axi/interrupt-controller@f8f01000";
@@ -1162,7 +1165,7 @@
 		ocm = "/axi/sram@fffc0000";
 		uart0 = "/axi/serial@e0000000";
 		uart1 = "/axi/serial@e0001000";
-		spi0 = "/axi/spi@e0006000";
+		// spi0 = "/axi/spi@e0006000";
 		adc0_ad9364 = "/axi/spi@e0006000/ad9361-phy@0";
 		spi1 = "/axi/spi@e0007000";
 		qspi = "/axi/spi@e000d000";
@@ -1187,8 +1190,8 @@
 		ttc0 = "/axi/timer@f8001000";
 		ttc1 = "/axi/timer@f8002000";
 		scutimer = "/axi/timer@f8f00600";
-		usb0 = "/axi/usb@e0002000";
-		usb1 = "/axi/usb@e0003000";
+		// usb0 = "/axi/usb@e0002000";
+		// usb1 = "/axi/usb@e0003000";
 		watchdog0 = "/axi/watchdog@f8005000";
 		etb_in_port = "/axi/etb@f8801000/in-ports/port/endpoint";
 		tpiu_in_port = "/axi/tpiu@f8803000/in-ports/port/endpoint";
